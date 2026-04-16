@@ -34,7 +34,7 @@ namespace pryConectarBDDCHIAVETTA
             var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
             if (!File.Exists(path)) return false;
 
-            using (var sr = new StreamReader(path))
+            using (var sr = new StreamReader(path)) //Utilizamos StreamReader para leer el archivo y using para q se ejecute una vz y se cierre el archivo
             {
                 string line;
                 while ((line = sr.ReadLine()) != null)
@@ -56,13 +56,13 @@ namespace pryConectarBDDCHIAVETTA
             using (var sr = new StreamReader(path))
             {
                 string line;
-                while ((line = sr.ReadLine()) != null)
+                while ((line = sr.ReadLine()) != null) //recorremos el archivo linea por linea hasta llegar al final
                 {
-                    var parts = line.Split(',');
+                    var parts = line.Split(',');//separamos cada linea por comas y obtenemos un array de partes
                     if (parts.Length >= 5)
                     {
                         decimal precio;
-                        decimal.TryParse(parts[3], NumberStyles.Any, CultureInfo.InvariantCulture, out precio);
+                        decimal.TryParse(parts[3], NumberStyles.Any, CultureInfo.InvariantCulture, out precio);//intentamos convertir el precio a decimal, si falla se asigna 0
                         var r = new Repuesto
                         {
                             Codigo = parts[0],
@@ -82,7 +82,7 @@ namespace pryConectarBDDCHIAVETTA
         public List<Repuesto> ObtenerRepuestosOrdenados()
         {
             var list = ObtenerRepuestos();
-            // Bubble sort by Nombre
+            // ordenamiento burbujs para ordenar la lista por nombre de repuesto
             for (int i = 0; i < list.Count - 1; i++)
             {
                 for (int j = 0; j < list.Count - 1 - i; j++)

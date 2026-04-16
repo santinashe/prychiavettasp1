@@ -72,6 +72,7 @@ namespace pryConectarBDDCHIAVETTA
             this.Controls.Add(this.lblBienvenida);
             this.Controls.Add(this.lblTitulo);
             this.Name = "frmInicio";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Autocor - Inicio";
             this.Load += new System.EventHandler(this.frmInicio_Load);
             this.ResumeLayout(false);
