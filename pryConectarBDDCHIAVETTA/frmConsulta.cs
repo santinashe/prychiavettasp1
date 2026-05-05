@@ -81,5 +81,10 @@ namespace pryConectarBDDCHIAVETTA
                 dgvRepuestos.Rows.Add(r.Codigo, r.Nombre, r.Marca, r.Origen, r.Precio.ToString(CultureInfo.InvariantCulture));
             }
         }
+
+        private void frmConsulta_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

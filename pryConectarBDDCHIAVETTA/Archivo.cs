@@ -5,7 +5,8 @@ using System.IO;
 
 namespace pryConectarBDDCHIAVETTA
 {
-    public class Archivo
+    public class Archivo //se maneja una archivo de texto para guardar los repuestos,
+                         //cada línea representa un repuesto con sus campos separados por comas
     {
         public string NombreArchivo { get; set; }
 
@@ -14,12 +15,12 @@ namespace pryConectarBDDCHIAVETTA
             NombreArchivo = nombreArchivo;
         }
 
-        public void GrabarRepuesto(Repuesto repuesto)
+        public void GrabarRepuesto(Repuesto repuesto) //utilizamos modo append para agregar al final del archivo sin sobrescribir lo existente
         {
             var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
             using (var sw = new StreamWriter(path, true))
             {
-                var line = string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4}",
+                var line = string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4}",//formato csv separado en comas 
                     repuesto.Codigo,
                     repuesto.Nombre,
                     repuesto.Marca,
@@ -29,12 +30,13 @@ namespace pryConectarBDDCHIAVETTA
             }
         }
 
-        public bool BuscarCodigoRepuesto(string codigo)
+        public bool BuscarCodigoRepuesto(string codigo) // buscamos el codigo ingresado en el arch
         {
             var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
             if (!File.Exists(path)) return false;
 
-            using (var sr = new StreamReader(path)) //Utilizamos StreamReader para leer el archivo y using para q se ejecute una vz y se cierre el archivo
+            using (var sr = new StreamReader(path)) //Utilizamos StreamReader para leer el archivo y
+                                                    //using para q se ejecute una vz y se cierre el archivo
             {
                 string line;
                 while ((line = sr.ReadLine()) != null)

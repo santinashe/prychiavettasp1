@@ -23,16 +23,16 @@ namespace pryConectarBDDCHIAVETTA
         {
             this.cmbMarcaFiltro = new System.Windows.Forms.ComboBox();
             this.groupBoxFiltroOrigen = new System.Windows.Forms.GroupBox();
+            this.optAmbos = new System.Windows.Forms.RadioButton();
             this.optImportado = new System.Windows.Forms.RadioButton();
             this.optNacional = new System.Windows.Forms.RadioButton();
             this.dgvRepuestos = new System.Windows.Forms.DataGridView();
-            this.btnConsultar = new System.Windows.Forms.Button();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.optAmbos = new System.Windows.Forms.RadioButton();
+            this.btnConsultar = new System.Windows.Forms.Button();
             this.groupBoxFiltroOrigen.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).BeginInit();
             this.SuspendLayout();
@@ -56,6 +56,16 @@ namespace pryConectarBDDCHIAVETTA
             this.groupBoxFiltroOrigen.TabIndex = 1;
             this.groupBoxFiltroOrigen.TabStop = false;
             this.groupBoxFiltroOrigen.Text = "Origen";
+            // 
+            // optAmbos
+            // 
+            this.optAmbos.AutoSize = true;
+            this.optAmbos.Location = new System.Drawing.Point(6, 19);
+            this.optAmbos.Name = "optAmbos";
+            this.optAmbos.Size = new System.Drawing.Size(57, 17);
+            this.optAmbos.TabIndex = 2;
+            this.optAmbos.Text = "Ambos";
+            this.optAmbos.UseVisualStyleBackColor = true;
             // 
             // optImportado
             // 
@@ -91,15 +101,6 @@ namespace pryConectarBDDCHIAVETTA
             this.dgvRepuestos.Size = new System.Drawing.Size(600, 300);
             this.dgvRepuestos.TabIndex = 2;
             // 
-            // btnConsultar
-            // 
-            this.btnConsultar.Location = new System.Drawing.Point(538, 12);
-            this.btnConsultar.Name = "btnConsultar";
-            this.btnConsultar.Size = new System.Drawing.Size(75, 23);
-            this.btnConsultar.TabIndex = 3;
-            this.btnConsultar.Text = "Consultar";
-            this.btnConsultar.UseVisualStyleBackColor = true;
-            // 
             // dataGridViewTextBoxColumn1
             // 
             this.dataGridViewTextBoxColumn1.HeaderText = "Código";
@@ -125,15 +126,14 @@ namespace pryConectarBDDCHIAVETTA
             this.dataGridViewTextBoxColumn5.HeaderText = "Precio";
             this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             // 
-            // optAmbos
+            // btnConsultar
             // 
-            this.optAmbos.AutoSize = true;
-            this.optAmbos.Location = new System.Drawing.Point(6, 19);
-            this.optAmbos.Name = "optAmbos";
-            this.optAmbos.Size = new System.Drawing.Size(57, 17);
-            this.optAmbos.TabIndex = 2;
-            this.optAmbos.Text = "Ambos";
-            this.optAmbos.UseVisualStyleBackColor = true;
+            this.btnConsultar.Location = new System.Drawing.Point(538, 12);
+            this.btnConsultar.Name = "btnConsultar";
+            this.btnConsultar.Size = new System.Drawing.Size(75, 23);
+            this.btnConsultar.TabIndex = 3;
+            this.btnConsultar.Text = "Consultar";
+            this.btnConsultar.UseVisualStyleBackColor = true;
             // 
             // frmConsulta
             // 
@@ -144,6 +144,7 @@ namespace pryConectarBDDCHIAVETTA
             this.Controls.Add(this.cmbMarcaFiltro);
             this.Name = "frmConsulta";
             this.Text = "Autocor - Consulta";
+            this.Load += new System.EventHandler(this.frmConsulta_Load);
             this.groupBoxFiltroOrigen.ResumeLayout(false);
             this.groupBoxFiltroOrigen.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).EndInit();
