@@ -7,7 +7,6 @@ namespace pryConectarBDDCHIAVETTA
         private System.Windows.Forms.GroupBox groupBoxFiltroOrigen;
         private System.Windows.Forms.RadioButton optNacional;
         private System.Windows.Forms.RadioButton optImportado;
-        private System.Windows.Forms.RadioButton optAmbos;
         private System.Windows.Forms.DataGridView dgvRepuestos;
         private System.Windows.Forms.Button btnConsultar;
 
@@ -24,13 +23,18 @@ namespace pryConectarBDDCHIAVETTA
         {
             this.cmbMarcaFiltro = new System.Windows.Forms.ComboBox();
             this.groupBoxFiltroOrigen = new System.Windows.Forms.GroupBox();
-            this.optAmbos = new System.Windows.Forms.RadioButton();
             this.optImportado = new System.Windows.Forms.RadioButton();
             this.optNacional = new System.Windows.Forms.RadioButton();
             this.dgvRepuestos = new System.Windows.Forms.DataGridView();
             this.btnConsultar = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).BeginInit();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optAmbos = new System.Windows.Forms.RadioButton();
             this.groupBoxFiltroOrigen.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).BeginInit();
             this.SuspendLayout();
             // 
             // cmbMarcaFiltro
@@ -53,22 +57,12 @@ namespace pryConectarBDDCHIAVETTA
             this.groupBoxFiltroOrigen.TabStop = false;
             this.groupBoxFiltroOrigen.Text = "Origen";
             // 
-            // optAmbos
-            // 
-            this.optAmbos.AutoSize = true;
-            this.optAmbos.Location = new System.Drawing.Point(6, 19);
-            this.optAmbos.Name = "optAmbos";
-            this.optAmbos.Size = new System.Drawing.Size(56, 17);
-            this.optAmbos.TabIndex = 2;
-            this.optAmbos.Text = "Ambos";
-            this.optAmbos.UseVisualStyleBackColor = true;
-            // 
             // optImportado
             // 
             this.optImportado.AutoSize = true;
             this.optImportado.Location = new System.Drawing.Point(81, 19);
             this.optImportado.Name = "optImportado";
-            this.optImportado.Size = new System.Drawing.Size(73, 17);
+            this.optImportado.Size = new System.Drawing.Size(72, 17);
             this.optImportado.TabIndex = 1;
             this.optImportado.Text = "Importado";
             this.optImportado.UseVisualStyleBackColor = true;
@@ -86,15 +80,16 @@ namespace pryConectarBDDCHIAVETTA
             // dgvRepuestos
             // 
             this.dgvRepuestos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvRepuestos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn3,
+            this.dataGridViewTextBoxColumn4,
+            this.dataGridViewTextBoxColumn5});
             this.dgvRepuestos.Location = new System.Drawing.Point(12, 95);
             this.dgvRepuestos.Name = "dgvRepuestos";
             this.dgvRepuestos.Size = new System.Drawing.Size(600, 300);
             this.dgvRepuestos.TabIndex = 2;
-            this.dgvRepuestos.Columns.Add("Codigo", "Código");
-            this.dgvRepuestos.Columns.Add("Nombre", "Nombre");
-            this.dgvRepuestos.Columns.Add("Marca", "Marca");
-            this.dgvRepuestos.Columns.Add("Origen", "Origen");
-            this.dgvRepuestos.Columns.Add("Precio", "Precio");
             // 
             // btnConsultar
             // 
@@ -105,6 +100,41 @@ namespace pryConectarBDDCHIAVETTA
             this.btnConsultar.Text = "Consultar";
             this.btnConsultar.UseVisualStyleBackColor = true;
             // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.HeaderText = "Código";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.HeaderText = "Nombre";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.HeaderText = "Marca";
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.HeaderText = "Origen";
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.HeaderText = "Precio";
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            // 
+            // optAmbos
+            // 
+            this.optAmbos.AutoSize = true;
+            this.optAmbos.Location = new System.Drawing.Point(6, 19);
+            this.optAmbos.Name = "optAmbos";
+            this.optAmbos.Size = new System.Drawing.Size(57, 17);
+            this.optAmbos.TabIndex = 2;
+            this.optAmbos.Text = "Ambos";
+            this.optAmbos.UseVisualStyleBackColor = true;
+            // 
             // frmConsulta
             // 
             this.ClientSize = new System.Drawing.Size(634, 411);
@@ -114,11 +144,18 @@ namespace pryConectarBDDCHIAVETTA
             this.Controls.Add(this.cmbMarcaFiltro);
             this.Name = "frmConsulta";
             this.Text = "Autocor - Consulta";
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).EndInit();
             this.groupBoxFiltroOrigen.ResumeLayout(false);
             this.groupBoxFiltroOrigen.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
+
         }
+
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private System.Windows.Forms.RadioButton optAmbos;
     }
 }
