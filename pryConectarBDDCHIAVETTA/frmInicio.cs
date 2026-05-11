@@ -25,7 +25,7 @@ namespace pryConectarBDDCHIAVETTA
 
         private void btnConsulta_Click_1(object sender, EventArgs e)
         {
-   var frm = new frmConsulta("Repuestos.txt");
+             var frm = new frmConsulta("Repuestos.txt");
             frm.ShowDialog();
         }
 

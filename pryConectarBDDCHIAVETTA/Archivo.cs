@@ -50,13 +50,13 @@ namespace pryConectarBDDCHIAVETTA
         public List<Repuesto> ObtenerRepuestos()
         {
             var list = new List<Repuesto>();
-            var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
-            if (!File.Exists(path)) return list;
+            var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);//ruta
+            if (!File.Exists(path)) return list;//si es v o f
 
             using (var sr = new StreamReader(path))
             {
                 string line;
-                while ((line = sr.ReadLine()) != null) //recorremos el archivo linea por linea hasta llegar al final
+                while ((line = sr.ReadLine()) != null) //recorremos 
                 {
                     var parts = line.Split(',');//separamos cada linea por comas y obtenemos un array de partes
                     if (parts.Length >= 5)

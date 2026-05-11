@@ -15,7 +15,6 @@ namespace pryConectarBDDCHIAVETTA
             InitializeComponent();
             archivo = new Archivo("Repuestos.txt");
 
-            // Set default values if controls exist
             cmbMarca.Items.Clear();
             cmbMarca.Items.AddRange(new string[] { "A", "B", "C" });
             cmbMarca.SelectedIndex = 0;
@@ -30,13 +29,12 @@ namespace pryConectarBDDCHIAVETTA
 
         private void TxtPrecio_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Allow digits, control and comma or dot
+          
             if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
             {
                 e.Handled = true;
             }
 
-            // only one decimal separator
             if ((e.KeyChar == ',' || e.KeyChar == '.') && ((sender as TextBox).Text.IndexOf(',') > -1 || (sender as TextBox).Text.IndexOf('.') > -1))
             {
                 e.Handled = true;
@@ -45,7 +43,7 @@ namespace pryConectarBDDCHIAVETTA
 
         private void BtnAceptar_Click(object sender, EventArgs e)
         {
-            // Validate
+            // validamos
             if (string.IsNullOrWhiteSpace(txtCodigo.Text) ||
                 string.IsNullOrWhiteSpace(txtNombre.Text) ||
                 cmbMarca.SelectedItem == null ||

@@ -23,16 +23,16 @@ namespace pryConectarBDDCHIAVETTA
         {
             this.cmbMarcaFiltro = new System.Windows.Forms.ComboBox();
             this.groupBoxFiltroOrigen = new System.Windows.Forms.GroupBox();
+            this.optAmbos = new System.Windows.Forms.RadioButton();
             this.optImportado = new System.Windows.Forms.RadioButton();
             this.optNacional = new System.Windows.Forms.RadioButton();
             this.dgvRepuestos = new System.Windows.Forms.DataGridView();
-            this.btnConsultar = new System.Windows.Forms.Button();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.optAmbos = new System.Windows.Forms.RadioButton();
+            this.btnConsultar = new System.Windows.Forms.Button();
             this.groupBoxFiltroOrigen.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRepuestos)).BeginInit();
             this.SuspendLayout();
@@ -42,7 +42,7 @@ namespace pryConectarBDDCHIAVETTA
             this.cmbMarcaFiltro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbMarcaFiltro.Location = new System.Drawing.Point(12, 12);
             this.cmbMarcaFiltro.Name = "cmbMarcaFiltro";
-            this.cmbMarcaFiltro.Size = new System.Drawing.Size(121, 21);
+            this.cmbMarcaFiltro.Size = new System.Drawing.Size(121, 24);
             this.cmbMarcaFiltro.TabIndex = 0;
             // 
             // groupBoxFiltroOrigen
@@ -57,22 +57,33 @@ namespace pryConectarBDDCHIAVETTA
             this.groupBoxFiltroOrigen.TabStop = false;
             this.groupBoxFiltroOrigen.Text = "Origen";
             // 
+            // optAmbos
+            // 
+            this.optAmbos.AutoSize = true;
+            this.optAmbos.Location = new System.Drawing.Point(6, 19);
+            this.optAmbos.Name = "optAmbos";
+            this.optAmbos.Size = new System.Drawing.Size(71, 20);
+            this.optAmbos.TabIndex = 2;
+            this.optAmbos.Text = "Ambos";
+            this.optAmbos.UseVisualStyleBackColor = true;
+            // 
             // optImportado
             // 
             this.optImportado.AutoSize = true;
             this.optImportado.Location = new System.Drawing.Point(81, 19);
             this.optImportado.Name = "optImportado";
-            this.optImportado.Size = new System.Drawing.Size(72, 17);
+            this.optImportado.Size = new System.Drawing.Size(89, 20);
             this.optImportado.TabIndex = 1;
             this.optImportado.Text = "Importado";
             this.optImportado.UseVisualStyleBackColor = true;
+            this.optImportado.CheckedChanged += new System.EventHandler(this.optImportado_CheckedChanged);
             // 
             // optNacional
             // 
             this.optNacional.AutoSize = true;
             this.optNacional.Location = new System.Drawing.Point(160, 19);
             this.optNacional.Name = "optNacional";
-            this.optNacional.Size = new System.Drawing.Size(67, 17);
+            this.optNacional.Size = new System.Drawing.Size(82, 20);
             this.optNacional.TabIndex = 0;
             this.optNacional.Text = "Nacional";
             this.optNacional.UseVisualStyleBackColor = true;
@@ -88,8 +99,44 @@ namespace pryConectarBDDCHIAVETTA
             this.dataGridViewTextBoxColumn5});
             this.dgvRepuestos.Location = new System.Drawing.Point(12, 95);
             this.dgvRepuestos.Name = "dgvRepuestos";
+            this.dgvRepuestos.RowHeadersWidth = 51;
             this.dgvRepuestos.Size = new System.Drawing.Size(600, 300);
             this.dgvRepuestos.TabIndex = 2;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.HeaderText = "Código";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.HeaderText = "Nombre";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.HeaderText = "Marca";
+            this.dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.dataGridViewTextBoxColumn3.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.HeaderText = "Origen";
+            this.dataGridViewTextBoxColumn4.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            this.dataGridViewTextBoxColumn4.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.HeaderText = "Precio";
+            this.dataGridViewTextBoxColumn5.MinimumWidth = 6;
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            this.dataGridViewTextBoxColumn5.Width = 125;
             // 
             // btnConsultar
             // 
@@ -99,41 +146,6 @@ namespace pryConectarBDDCHIAVETTA
             this.btnConsultar.TabIndex = 3;
             this.btnConsultar.Text = "Consultar";
             this.btnConsultar.UseVisualStyleBackColor = true;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.HeaderText = "Código";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.HeaderText = "Nombre";
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.HeaderText = "Marca";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            this.dataGridViewTextBoxColumn4.HeaderText = "Origen";
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            this.dataGridViewTextBoxColumn5.HeaderText = "Precio";
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            // 
-            // optAmbos
-            // 
-            this.optAmbos.AutoSize = true;
-            this.optAmbos.Location = new System.Drawing.Point(6, 19);
-            this.optAmbos.Name = "optAmbos";
-            this.optAmbos.Size = new System.Drawing.Size(57, 17);
-            this.optAmbos.TabIndex = 2;
-            this.optAmbos.Text = "Ambos";
-            this.optAmbos.UseVisualStyleBackColor = true;
             // 
             // frmConsulta
             // 

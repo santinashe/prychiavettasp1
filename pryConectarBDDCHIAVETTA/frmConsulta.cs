@@ -38,14 +38,14 @@ namespace pryConectarBDDCHIAVETTA
             // Selecciona por defecto la opción "Ambos" en los radio buttons de origen.
             optAmbos.Checked = true;
 
-            // Suscribe el manejador del botón Consultar al evento Click.
+            
             btnConsultar.Click += BtnConsultar_Click;
         }
 
-        // Manejador del evento Click del botón "Consultar".
+       
         private void BtnConsultar_Click(object sender, EventArgs e)
         {
-            // Obtiene la lista de repuestos ya ordenada desde el objeto archivo.
+            
             var lista = archivo.ObtenerRepuestosOrdenados();
 
             // Filtrado por marca:
@@ -80,6 +80,11 @@ namespace pryConectarBDDCHIAVETTA
                 // de la cultura del sistema (p. ej. punto como separador decimal).
                 dgvRepuestos.Rows.Add(r.Codigo, r.Nombre, r.Marca, r.Origen, r.Precio.ToString(CultureInfo.InvariantCulture));
             }
+        }
+
+        private void optImportado_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
