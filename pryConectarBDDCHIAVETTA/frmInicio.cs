@@ -8,7 +8,7 @@ namespace pryConectarBDDCHIAVETTA
         public frmInicio()
         {
             InitializeComponent();
-
+            //sobrecarga de eventos
             btnIngreso.Click += BtnIngreso_Click;
             btnConsulta.Click += BtnConsulta_Click;
         }
