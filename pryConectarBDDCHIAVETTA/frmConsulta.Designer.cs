@@ -21,6 +21,7 @@ namespace pryConectarBDDCHIAVETTA
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConsulta));
             this.cmbMarcaFiltro = new System.Windows.Forms.ComboBox();
             this.groupBoxFiltroOrigen = new System.Windows.Forms.GroupBox();
             this.optAmbos = new System.Windows.Forms.RadioButton();
@@ -40,9 +41,9 @@ namespace pryConectarBDDCHIAVETTA
             // cmbMarcaFiltro
             // 
             this.cmbMarcaFiltro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbMarcaFiltro.Location = new System.Drawing.Point(12, 12);
+            this.cmbMarcaFiltro.Location = new System.Drawing.Point(12, 52);
             this.cmbMarcaFiltro.Name = "cmbMarcaFiltro";
-            this.cmbMarcaFiltro.Size = new System.Drawing.Size(121, 24);
+            this.cmbMarcaFiltro.Size = new System.Drawing.Size(190, 24);
             this.cmbMarcaFiltro.TabIndex = 0;
             // 
             // groupBoxFiltroOrigen
@@ -50,7 +51,7 @@ namespace pryConectarBDDCHIAVETTA
             this.groupBoxFiltroOrigen.Controls.Add(this.optAmbos);
             this.groupBoxFiltroOrigen.Controls.Add(this.optImportado);
             this.groupBoxFiltroOrigen.Controls.Add(this.optNacional);
-            this.groupBoxFiltroOrigen.Location = new System.Drawing.Point(12, 39);
+            this.groupBoxFiltroOrigen.Location = new System.Drawing.Point(167, 95);
             this.groupBoxFiltroOrigen.Name = "groupBoxFiltroOrigen";
             this.groupBoxFiltroOrigen.Size = new System.Drawing.Size(300, 50);
             this.groupBoxFiltroOrigen.TabIndex = 1;
@@ -81,7 +82,7 @@ namespace pryConectarBDDCHIAVETTA
             // optNacional
             // 
             this.optNacional.AutoSize = true;
-            this.optNacional.Location = new System.Drawing.Point(160, 19);
+            this.optNacional.Location = new System.Drawing.Point(198, 19);
             this.optNacional.Name = "optNacional";
             this.optNacional.Size = new System.Drawing.Size(82, 20);
             this.optNacional.TabIndex = 0;
@@ -97,7 +98,7 @@ namespace pryConectarBDDCHIAVETTA
             this.dataGridViewTextBoxColumn3,
             this.dataGridViewTextBoxColumn4,
             this.dataGridViewTextBoxColumn5});
-            this.dgvRepuestos.Location = new System.Drawing.Point(12, 95);
+            this.dgvRepuestos.Location = new System.Drawing.Point(12, 164);
             this.dgvRepuestos.Name = "dgvRepuestos";
             this.dgvRepuestos.RowHeadersWidth = 51;
             this.dgvRepuestos.Size = new System.Drawing.Size(600, 300);
@@ -140,20 +141,25 @@ namespace pryConectarBDDCHIAVETTA
             // 
             // btnConsultar
             // 
-            this.btnConsultar.Location = new System.Drawing.Point(538, 12);
+            this.btnConsultar.BackColor = System.Drawing.Color.Black;
+            this.btnConsultar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConsultar.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.btnConsultar.Location = new System.Drawing.Point(498, 41);
             this.btnConsultar.Name = "btnConsultar";
-            this.btnConsultar.Size = new System.Drawing.Size(75, 23);
+            this.btnConsultar.Size = new System.Drawing.Size(114, 43);
             this.btnConsultar.TabIndex = 3;
             this.btnConsultar.Text = "Consultar";
-            this.btnConsultar.UseVisualStyleBackColor = true;
+            this.btnConsultar.UseVisualStyleBackColor = false;
             // 
             // frmConsulta
             // 
-            this.ClientSize = new System.Drawing.Size(634, 411);
+            this.BackgroundImage = global::pryConectarBDDCHIAVETTA.Properties.Resources.ChatGPT_Image_11_may_2026__07_01_00_p_m_;
+            this.ClientSize = new System.Drawing.Size(634, 518);
             this.Controls.Add(this.btnConsultar);
             this.Controls.Add(this.dgvRepuestos);
             this.Controls.Add(this.groupBoxFiltroOrigen);
             this.Controls.Add(this.cmbMarcaFiltro);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmConsulta";
             this.Text = "Autocor - Consulta";
             this.groupBoxFiltroOrigen.ResumeLayout(false);

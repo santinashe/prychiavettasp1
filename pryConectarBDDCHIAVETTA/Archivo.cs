@@ -16,10 +16,10 @@ namespace pryConectarBDDCHIAVETTA
 
         public void GrabarRepuesto(Repuesto repuesto)
         {
-            var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
-            using (var sw = new StreamWriter(path, true))
+            var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);//combinamos ruta+nomarchi=rutacompleta del archivo
+            using (var sw = new StreamWriter(path, true))//agregamos datos sin borrar lo existente,
             {
-                var line = string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4}",
+                var line = string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4}", 
                     repuesto.Codigo,
                     repuesto.Nombre,
                     repuesto.Marca,
@@ -32,19 +32,19 @@ namespace pryConectarBDDCHIAVETTA
         public bool BuscarCodigoRepuesto(string codigo)
         {
             var path = Path.Combine(System.Windows.Forms.Application.StartupPath, NombreArchivo);
-            if (!File.Exists(path)) return false;
+            if (!File.Exists(path)) return false; //verifica
 
-            using (var sr = new StreamReader(path)) //Utilizamos StreamReader para leer el archivo y using para q se ejecute una vz y se cierre el archivo
+            using (var sr = new StreamReader(path)) //abre
             {
-                string line;
+                string line;//lee l+l
                 while ((line = sr.ReadLine()) != null)
                 {
                     var parts = line.Split(',');
-                    if (parts.Length > 0 && parts[0] == codigo) return true;
+                    if (parts.Length > 0 && parts[0] == codigo) return true;//ok
                 }
             }
 
-            return false;
+            return false;//no ok
         }
 
         public List<Repuesto> ObtenerRepuestos()
@@ -81,20 +81,8 @@ namespace pryConectarBDDCHIAVETTA
 
         public List<Repuesto> ObtenerRepuestosOrdenados()
         {
-            var list = ObtenerRepuestos();
-            // ordenamiento burbujs para ordenar la lista por nombre de repuesto
-            for (int i = 0; i < list.Count - 1; i++)
-            {
-                for (int j = 0; j < list.Count - 1 - i; j++)
-                {
-                    if (string.Compare(list[j].Nombre, list[j + 1].Nombre, StringComparison.CurrentCulture) > 0)
-                    {
-                        var temp = list[j];
-                        list[j] = list[j + 1];
-                        list[j + 1] = temp;
-                    }
-                }
-            }
+            var list = ObtenerRepuestos();//recore, comp , devuelv
+            list.Sort((a, b) => string.Compare(a.Nombre, b.Nombre, StringComparison.CurrentCulture));
             return list;
         }
     }
